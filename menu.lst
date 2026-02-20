@@ -1,0 +1,7 @@
+default=0
+timeout=0
+
+title TRT_K
+kernel /boot/kernel.elf
+
+module /modules/program.bin
