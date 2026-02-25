@@ -112,21 +112,11 @@ void vga_info(const char* str) {
 }
 
 void vga_warn(const char* str) {
-    unsigned char old_color = current_color;
-    current_color = vga_entry_color(VGA_LIGHT_MAGENTA, VGA_BLACK);
-
     vga_write("[warn] ");
     vga_write(str);
-
-    current_color = old_color;
 }
 
 void vga_err(const char* str) {
-    unsigned char old_color = current_color;
-    current_color = vga_entry_color(VGA_LIGHT_RED, VGA_BLACK);
-
     vga_write("[err] ");
     vga_write(str);
-
-    current_color = old_color;
 }
