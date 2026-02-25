@@ -22,7 +22,7 @@ LD = ld
 GCC_INTERNAL_INC = $(shell $(CC) -m32 -print-file-name="include")
 
 # Aggiunto -O2 per ottimizzazioni base (opzionale ma consigliato)
-CFLAGS = -m32 -ffreestanding -fno-builtin -fno-stack-protector \
+CFLAGS = -m32 -ffreestanding -fno-builtin -fno-stack-protector -g \
          -nostdlib -nostdinc -Wall -Wextra $(INCLUDES) -I$(GCC_INTERNAL_INC)
 
 ASFLAGS = -f elf32
@@ -77,3 +77,6 @@ clean_objs:
 clean: clean_objs
 	rm -rf iso/boot/kernel.elf iso/modules
 	rm -f os.iso qemu.log
+
+debug: os.iso
+	qemu-system-i386 -s -S -cdrom os.iso -d int,cpu_reset -D qemu.log -monitor stdio -m 512M
